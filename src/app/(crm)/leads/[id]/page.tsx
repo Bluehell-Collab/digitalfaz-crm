@@ -33,6 +33,7 @@ export default async function PaginaLead({ params }: { params: Promise<{ id: str
     ["Segmento", l.segmento],
     ["Cidade", l.cidade],
     ["Telefone", l.telefone],
+    ["E-mail", l.email ?? null],
     ["Instagram", l.instagram],
     ["Origem", nomeOrigem(l.origem)],
   ];

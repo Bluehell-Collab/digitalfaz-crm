@@ -2,7 +2,8 @@ import { urlSupabase, chaveSupabase } from "./config";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const ROTAS_PUBLICAS = ["/login"];
+// /api/webhooks: chamadas de serviços externos, validadas pela própria rota.
+const ROTAS_PUBLICAS = ["/login", "/api/webhooks"];
 
 export async function atualizarSessao(request: NextRequest) {
   let response = NextResponse.next({ request });

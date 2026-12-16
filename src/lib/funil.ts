@@ -40,6 +40,7 @@ export type Lead = {
   segmento: string | null;
   cidade: string | null;
   telefone: string | null;
+  email?: string | null;
   instagram: string | null;
   site: string | null;
   origem: Origem;
