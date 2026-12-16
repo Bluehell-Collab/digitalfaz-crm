@@ -27,6 +27,20 @@ function campoDe(rotulo: string) {
   return REGRAS.find(([, palavras]) => palavras.some((p) => k.includes(p)))?.[0];
 }
 
+// "suaempresa.com.br" vira "https://suaempresa.com.br". Se não parecer
+// um endereço, guarda o texto como veio para a equipe conferir.
+function completarSite(site: string | undefined | null) {
+  if (!site) return null;
+  const texto = site.trim().replace(/\s+/g, "");
+  const comProtocolo = /^https?:\/\//i.test(texto) ? texto : `https://${texto}`;
+  try {
+    const url = new URL(comProtocolo);
+    return url.hostname.includes(".") ? url.toString() : site.trim();
+  } catch {
+    return site.trim();
+  }
+}
+
 export type LeadDoSite = {
   nome: string;
   empresa: string | null;
@@ -55,7 +69,7 @@ export function lerFormulario(dados: Record<string, unknown>): LeadDoSite {
     empresa: lead.empresa ?? null,
     telefone: lead.telefone ?? null,
     email: lead.email ?? null,
-    site: lead.site ?? null,
+    site: completarSite(lead.site),
     cidade: lead.cidade ?? null,
     segmento: lead.segmento ?? null,
     instagram: lead.instagram ?? null,
