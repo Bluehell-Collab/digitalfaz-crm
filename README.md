@@ -14,7 +14,7 @@ Next.js (App Router) · Supabase (banco, login e segurança por linha) · API do
 
 ## Como colocar no ar
 
-1. **Supabase:** crie um projeto em supabase.com. No SQL Editor, rode `supabase/migrations/0001_init.sql`. Em Authentication, desative o cadastro público e convide os e-mails da equipe.
+1. **Supabase:** crie um projeto em supabase.com. No SQL Editor, rode `supabase/migrations/0001_init.sql` e depois `0002_permissoes.sql`. Em Authentication → Users, crie o login de cada pessoa da equipe (Add user → Create new user, com "Auto Confirm User" marcado).
 2. **Chaves:** copie `.env.example` para `.env.local` e preencha:
    - `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`: em Project Settings > API do Supabase.
    - `ANTHROPIC_API_KEY`: em platform.claude.com > API Keys.
