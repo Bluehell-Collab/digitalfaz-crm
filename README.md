@@ -29,3 +29,13 @@ Next.js (App Router) · Supabase (banco, login e segurança por linha) · API do
 - `src/lib/diagnostico/relatorio.ts` texto do relatório escrito pelo Claude
 - `src/app/(crm)/actions.ts` ações do CRM (criar lead, mover etapa, rodar e revisar diagnóstico)
 - `src/app/(crm)/funil`, `leads`, `diagnosticos` telas
+
+## Formulário do site (Framer)
+
+O formulário "Pedir diagnóstico" do site cria o lead direto no funil, com origem "Site".
+
+1. Supabase → SQL Editor: rode `supabase/migrations/0003_leads_do_site.sql`.
+2. Vercel → Environment Variables (tipo Secret): `SUPABASE_SERVICE_ROLE_KEY` (Supabase → API Keys → Secret key) e `FRAMER_WEBHOOK_SECRET` (um texto aleatório com pelo menos 32 caracteres). Depois, Redeploy.
+3. Framer: selecione o formulário → Send To → Add… → Webhook. URL: `https://<seu-crm>.vercel.app/api/webhooks/framer`, segredo: o mesmo `FRAMER_WEBHOOK_SECRET`.
+
+Os campos são reconhecidos pelo nome (Nome, Empresa, WhatsApp, E-mail, Site, Cidade, Instagram, Segmento). O resto vai para as observações do lead.
