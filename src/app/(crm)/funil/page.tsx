@@ -7,10 +7,12 @@ export const dynamic = "force-dynamic";
 
 export default async function Funil() {
   const supabase = await criarClienteServidor();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("leads")
     .select("*")
     .order("atualizado_em", { ascending: false });
+  // Sem isto, um erro de permissão aparece como funil vazio.
+  if (error) throw new Error(`Não foi possível carregar os leads: ${error.message}`);
   const leads = (data ?? []) as Lead[];
 
   const porEtapa = Object.fromEntries(ETAPAS.map((e) => [e.id, leads.filter((l) => l.etapa === e.id).length]));
